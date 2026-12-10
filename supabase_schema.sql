@@ -32,5 +32,5 @@ WITH CHECK (true);
 -- Data awal (dummy messages)
 INSERT INTO messages (name, email, message, created_at) VALUES
 ('Dimas Wahyu', 'dimas@kampus.id', 'Desain baru ini jauh lebih bersih dan nyaman dibaca.', NOW() - INTERVAL '1 day'),
-('Siti Aisyah', 'siti@example.com', 'Portofolionya keren Kak Hendrik! Sukses selalu untuk program EKSIS!', NOW() - INTERVAL '3 hours'),
+('Siti Aisyah', 'siti@example.com', 'Portofolionya keren Kak Arman! Sukses selalu untuk program EKSIS!', NOW() - INTERVAL '3 hours'),
 ('Budi Santoso', 'budi@example.com', 'Inspiratif sekali buat kami mahasiswa baru.', NOW() - INTERVAL '30 minutes');

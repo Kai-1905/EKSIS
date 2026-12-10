@@ -1,4 +1,4 @@
-# Portfolio Hendrik Tarigan
+# Portfolio Muhammad Arman Kurniawan
 
 Website portofolio pribadi berbasis HTML5, CSS3, dan Vanilla JavaScript dengan integrasi cloud database Supabase.
 
@@ -14,7 +14,7 @@ Website portofolio pribadi berbasis HTML5, CSS3, dan Vanilla JavaScript dengan i
 
 ## Struktur Direktori
 ```text
-eksis-example/
+EKSIS/
 ├── index.html               # Halaman utama portofolio
 ├── supabase_schema.sql      # Skrip DDL tabel & RLS Supabase
 ├── README.md                # Dokumentasi proyek
