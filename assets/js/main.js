@@ -1,7 +1,7 @@
 // Konfigurasi Supabase: ganti dengan URL dan Anon Public Key proyek Anda dari dashboard Supabase
 const SUPABASE_CONFIG = {
-  url: "https://gexirwvmlpsobfxjshwj.supabase.co",
-  anonKey: "sb_publishable_HmzKaRWP-82MhACjrsx5Tw_rmcpkusB",
+  url: "https://lunvgwtxqenoshlzghzk.supabase.co",
+  anonKey: "sb_publishable_7e6dkWJSEZc6_acNWRNuuA_-p1jynC9",
 };
 
 const isSupabaseConfigured = () => {
