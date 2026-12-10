@@ -163,25 +163,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!items || items.length === 0) {
       messageListContainer.innerHTML =
-        '<p style="font-style:italic; color:var(--muted);">Belum ada pesan tersimpan.</p>';
+        '<p class="empty">Belum ada pesan tersimpan.</p>';
       return;
     }
 
     messageListContainer.innerHTML = items
       .map(
         (msg) => `
-      <div class="card" style="padding:1.2rem;">
-        <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--muted); margin-bottom:0.35rem;">
-          <strong style="color:var(--text);">
-            ${escapeHTML(msg.name)} 
-            <span style="font-weight:normal;">(${escapeHTML(maskEmail(msg.email))})</span>
-          </strong>
-          <span>${formatDate(msg.created_at)}</span>
+      <article class="message">
+        <div class="avatar" aria-hidden="true">${escapeHTML((msg.name || "?").trim().charAt(0).toUpperCase())}</div>
+        <div>
+          <div class="message-head">
+            <div>
+              <div class="message-name">${escapeHTML(msg.name)}</div>
+              <div class="message-email">${escapeHTML(maskEmail(msg.email))}</div>
+            </div>
+            <span class="message-date">${formatDate(msg.created_at)}</span>
+          </div>
+          <div class="message-body">${escapeHTML(msg.message).replace(/\n/g, "<br>")}</div>
         </div>
-        <div style="font-size:0.95rem; color:var(--muted);">
-          ${escapeHTML(msg.message).replace(/\n/g, "<br>")}
-        </div>
-      </div>
+      </article>
     `,
       )
       .join("");
@@ -221,13 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!alertBox || !alertText) return;
     alertText.textContent = message;
     alertBox.style.display = "flex";
-    if (type === "error") {
-      alertBox.style.background = "#fef2f2";
-      alertBox.style.color = "#991b1b";
-    } else {
-      alertBox.style.background = "var(--surface)";
-      alertBox.style.color = "var(--text)";
-    }
+    alertBox.classList.toggle("is-error", type === "error");
 
     setTimeout(() => {
       alertBox.style.display = "none";

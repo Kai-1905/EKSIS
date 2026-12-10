@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio Muhammad Arman Kurniawan</title>
-  <!-- Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -16,8 +18,11 @@
   <header class="site-header">
     <div class="container">
       <nav class="navbar" aria-label="Navigasi Utama">
-        <a href="#hero" class="brand">Muhammad Arman Kurniawan</a>
-        
+        <a href="#hero" class="brand">
+          <span class="brand-mark">MA</span>
+          <span class="brand-name">Arman Kurniawan</span>
+        </a>
+
         <ul class="nav-links" id="nav-links">
           <li><a href="#about">Tentang</a></li>
           <li><a href="#skills">Keahlian</a></li>
@@ -26,32 +31,39 @@
         </ul>
 
         <div class="nav-actions">
-          <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Ganti tema" title="Ganti tema">
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Ganti tema" title="Ganti tema">
             <i id="theme-icon" class="fa-solid fa-moon"></i>
           </button>
-          
-          <button id="mobile-toggle" class="mobile-toggle" type="button" aria-label="Buka menu">&#9776;</button>
+          <button id="mobile-toggle" class="icon-btn mobile-toggle" type="button" aria-label="Buka menu" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+          </button>
         </div>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- 2. Hero Section -->
+    <!-- 2. Hero -->
     <section id="hero">
-      <div class="container">
-        <div class="grid-2">
-          <div class="hero-content">
-            <h1>Junior Fullstack Developer</h1>
-            <p>Project portofolio untuk program EKSIS 2026.</p>
-            <div class="hero-actions">
-              <a href="#projects" class="btn">Lihat Project</a>
-              <a href="#contact" class="btn-link">Kirim Pesan &rarr;</a>
-            </div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow"><span class="dot"></span> Program EKSIS 2026</span>
+          <h1>Junior <span class="accent">Fullstack</span> Developer</h1>
+          <p class="lead">
+            Mahasiswa Sistem Informasi yang membangun web dari struktur HTML hingga database di cloud. Ini portofolio project saya selama program EKSIS.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn">Lihat Project <i class="fa-solid fa-arrow-down"></i></a>
+            <a href="#contact" class="btn btn-ghost">Kirim Pesan</a>
           </div>
+          <ul class="hero-stack" aria-label="Teknologi utama">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Supabase</li><li>Vercel</li>
+          </ul>
+        </div>
 
-          <div class="hero-image">
-            <img src="assets/img/profile.webp" alt="Foto Profil Muhammad Arman Kurniawan" width="260" height="325" class="portrait-img" loading="eager">
+        <div class="hero-image">
+          <div class="portrait-frame">
+            <img src="assets/img/profile.webp" alt="Foto Profil Muhammad Arman Kurniawan" width="320" height="400" class="portrait-img" loading="eager">
           </div>
         </div>
       </div>
@@ -60,9 +72,12 @@
     <!-- 3. Tentang Saya -->
     <section id="about">
       <div class="container">
-        <h2>Tentang Saya</h2>
-        <div class="grid-2">
-          <div>
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>Tentang Saya</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
             <p>
               Saya adalah mahasiswa Program Studi Sistem Informasi. Minat saya berakar pada titik temu antara proses bisnis dan rekayasa perangkat lunak modern.
             </p>
@@ -70,59 +85,69 @@
               Melalui program EKSIS, kita membangun fondasi web secara runtut: menyusun struktur semantik HTML5, menata tampilan responsif dengan CSS modern, menambahkan logika interaktif via JavaScript, serta menghubungkan data form langsung ke cloud database Supabase dan publikasi ke Vercel.
             </p>
           </div>
-          <div style="display:flex; flex-direction:column; gap:1.25rem;">
-            <div>
-              <strong style="display:block; font-size:0.8rem; color:var(--muted); text-transform:uppercase;">Program Studi</strong>
-              <span style="font-size:1.1rem; font-weight:600;">Sistem Informasi</span>
+          <dl class="facts">
+            <div class="fact">
+              <dt>Program Studi</dt>
+              <dd>Sistem Informasi</dd>
             </div>
-            <div>
-              <strong style="display:block; font-size:0.8rem; color:var(--muted); text-transform:uppercase;">Fokus Studi</strong>
-              <span style="font-size:1.1rem; font-weight:600;">Fullstack Web &amp; Cloud Database</span>
+            <div class="fact">
+              <dt>Fokus Studi</dt>
+              <dd>Fullstack Web &amp; Cloud Database</dd>
             </div>
-            <div>
-              <strong style="display:block; font-size:0.8rem; color:var(--muted); text-transform:uppercase;">Program</strong>
-              <span style="font-size:1.1rem; font-weight:600;">EKSIS 2026</span>
+            <div class="fact">
+              <dt>Program</dt>
+              <dd>EKSIS 2026</dd>
             </div>
-          </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- 4. Keahlian & Perkakas -->
+    <!-- 4. Keahlian -->
     <section id="skills" class="section-alt">
       <div class="container">
-        <h2>Keahlian &amp; Perkakas</h2>
-        <div>
-          <div class="skill-row">
-            <strong>Frontend</strong>
-            <span>HTML5 Semantik, CSS3 Modern, Flexbox, Responsive Design, Vanilla JavaScript (DOM &amp; Web Storage).</span>
-          </div>
-          <div class="skill-row">
-            <strong>Cloud Backend &amp; DB</strong>
-            <span>Supabase (PostgreSQL Cloud, Row Level Security, Realtime REST API).</span>
-          </div>
-          <div class="skill-row" style="margin-bottom:0;">
-            <strong>Workflow &amp; CI/CD</strong>
-            <span>Git, GitHub, Vercel Deployment, AI-Assisted Prompting &amp; Code Review.</span>
-          </div>
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>Keahlian &amp; Perkakas</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
+            <h3>Frontend</h3>
+            <p>HTML5 Semantik, CSS3 Modern, Flexbox, Responsive Design, Vanilla JavaScript (DOM &amp; Web Storage).</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
+            <h3>Cloud Backend &amp; DB</h3>
+            <p>Supabase (PostgreSQL Cloud, Row Level Security, Realtime REST API).</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon"><i class="fa-solid fa-code-branch"></i></div>
+            <h3>Workflow &amp; CI/CD</h3>
+            <p>Git, GitHub, Vercel Deployment, AI-Assisted Prompting &amp; Code Review.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. Project Pilihan -->
+    <!-- 5. Project -->
     <section id="projects">
       <div class="container">
-        <h2>Project Pilihan</h2>
-        <div>
-          <article class="card">
-            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-weight:700;">
-              <h3>Portofolio Pribadi Modern Fullstack</h3>
-              <span style="font-size:0.85rem; color:var(--muted); font-weight:400;">Project EKSIS</span>
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>Project Pilihan</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="card project-card featured">
+            <div class="project-meta">
+              <span class="badge">Project EKSIS</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </div>
+            <h3>Portofolio Pribadi Modern Fullstack</h3>
             <p>
               Website portofolio yang dilengkapi fitur dark mode persisten, formulir kontak terhubung langsung ke database Supabase secara asinkron (AJAX/Fetch), dan dideploy otomatis via Vercel.
             </p>
-            <div style="margin-top:0.75rem;">
+            <div class="tags">
               <span class="tech-tag">HTML5</span>
               <span class="tech-tag">CSS3</span>
               <span class="tech-tag">JavaScript</span>
@@ -131,30 +156,30 @@
             </div>
           </article>
 
-          <article class="card">
-            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-weight:700;">
-              <h3>Sistem Inventaris Lab Komputer</h3>
-              <span style="font-size:0.85rem; color:var(--muted); font-weight:400;">Konsep Sistem</span>
+          <article class="card project-card">
+            <div class="project-meta">
+              <span class="badge">Konsep Sistem</span>
             </div>
+            <h3>Sistem Inventaris Lab Komputer</h3>
             <p>
               Desain alur pencatatan aset perangkat keras laboratorium kampus, mengelompokkan kondisi perangkat, dan mencatat jadwal pemeliharaan berkala.
             </p>
-            <div style="margin-top:0.75rem;">
+            <div class="tags">
               <span class="tech-tag">PostgreSQL</span>
               <span class="tech-tag">Supabase</span>
               <span class="tech-tag">Desain Relasional</span>
             </div>
           </article>
 
-          <article class="card">
-            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-weight:700;">
-              <h3>Kalkulator Perencanaan Studi</h3>
-              <span style="font-size:0.85rem; color:var(--muted); font-weight:400;">Eksplorasi Frontend</span>
+          <article class="card project-card">
+            <div class="project-meta">
+              <span class="badge">Eksplorasi Frontend</span>
             </div>
+            <h3>Kalkulator Perencanaan Studi</h3>
             <p>
               Alat bantu interaktif berbasis JavaScript untuk memperkirakan alokasi anggaran semester, pembelian referensi buku, dan biaya operasional perkuliahan.
             </p>
-            <div style="margin-top:0.75rem;">
+            <div class="tags">
               <span class="tech-tag">JavaScript</span>
               <span class="tech-tag">CSS Flexbox</span>
             </div>
@@ -166,68 +191,51 @@
     <!-- 6. Kontak -->
     <section id="contact" class="section-alt">
       <div class="container">
-        <h2>Kontak</h2>
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>Kontak</h2>
+        </div>
 
-        <!-- Alert Notifikasi Interaktif -->
         <div id="contact-alert" class="alert" style="display: none;" role="alert">
           <span id="contact-alert-text"></span>
           <button id="close-alert" class="alert-close" type="button" aria-label="Tutup notifikasi">&times;</button>
         </div>
 
-        <div class="grid-2">
-          <!-- Formulir -->
-          <form id="contact-form" novalidate>
+        <div class="contact-grid">
+          <form id="contact-form" class="card form-card" novalidate>
+            <h3>Tinggalkan pesan</h3>
+            <p class="form-sub">Saran, pertanyaan, atau sekadar sapaan. Semua pesan saya baca.</p>
+
             <div class="form-group">
               <label for="name">Nama Lengkap</label>
-              <input 
-                type="text" 
-                id="name" 
-                name="name" 
-                placeholder="Contoh: Budi Santoso" 
-                required 
-                maxlength="100"
-              >
+              <input type="text" id="name" name="name" placeholder="Contoh: Budi Santoso" required maxlength="100">
             </div>
 
             <div class="form-group">
               <label for="email">Alamat Email</label>
-              <input 
-                type="email" 
-                id="email" 
-                name="email" 
-                placeholder="nama@domain.com" 
-                required 
-                maxlength="100"
-              >
+              <input type="email" id="email" name="email" placeholder="nama@domain.com" required maxlength="100">
             </div>
 
             <div class="form-group">
-              <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <div class="label-row">
                 <label for="message">Isi Pesan</label>
-                <span id="char-count" style="font-size:0.8rem; color:var(--muted);">0 / 1000</span>
+                <span id="char-count" class="char-count">0 / 1000</span>
               </div>
-              <textarea 
-                id="message" 
-                name="message" 
-                placeholder="Tuliskan pesan atau tanggapan kamu..." 
-                rows="4" 
-                required 
-                maxlength="1000"
-              ></textarea>
+              <textarea id="message" name="message" placeholder="Tuliskan pesan atau tanggapan kamu..." rows="5" required maxlength="1000"></textarea>
             </div>
 
-            <button type="submit" id="submit-btn" class="btn" style="width:100%;">Kirim Pesan</button>
+            <button type="submit" id="submit-btn" class="btn btn-block">Kirim Pesan</button>
           </form>
 
-          <!-- Daftar Pesan Pengunjung -->
-          <div id="guestbook">
-            <h3 style="margin-bottom:0.35rem;">Pesan Terbaru</h3>
-            <p style="font-size:0.85rem; margin-bottom:1.25rem;">
-              Terhubung ke Supabase Cloud. Alamat email disamarkan demi privasi data.
-            </p>
+          <div id="guestbook" class="guestbook">
+            <div class="guestbook-head">
+              <h3>Pesan Terbaru</h3>
+              <span class="live"><span class="dot"></span> Supabase</span>
+            </div>
+            <p class="form-sub">Alamat email disamarkan demi privasi data.</p>
 
             <div class="message-list" id="message-list">
-              <p style="font-style:italic; color:var(--muted);">Memuat pesan...</p>
+              <p class="empty">Memuat pesan...</p>
             </div>
           </div>
         </div>
@@ -237,17 +245,16 @@
 
   <!-- 7. Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-content">
-        <div>
-          <strong>Muhammad Arman Kurniawan</strong> Program EKSIS 2026
-        </div>
-        <div class="footer-links">
-          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-          <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="#hero" style="text-decoration: underline;">Kembali ke Atas</a>
-        </div>
+    <div class="container footer-content">
+      <div>
+        <strong>Muhammad Arman Kurniawan</strong>
+        <span class="footer-sub">Program EKSIS 2026</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="social" title="WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" class="social" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" class="social" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="#hero" class="to-top">Kembali ke atas <i class="fa-solid fa-arrow-up"></i></a>
       </div>
     </div>
   </footer>
