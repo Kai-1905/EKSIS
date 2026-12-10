@@ -10,6 +10,11 @@ CREATE TABLE IF NOT EXISTS messages (
 -- Mengaktifkan Row Level Security (RLS) pada tabel
 ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
 
+-- Memberikan hak akses schema, tabel, dan sequence untuk role publik (anon)
+GRANT USAGE ON SCHEMA public TO anon;
+GRANT SELECT, INSERT ON TABLE public.messages TO anon;
+GRANT USAGE, SELECT ON SEQUENCE public.messages_id_seq TO anon;
+
 -- Kebijakan akses: Mengizinkan pengunjung publik (role: anon) untuk membaca daftar pesan
 CREATE POLICY "Allow public read messages" 
 ON messages 
